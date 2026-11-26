@@ -1,5 +1,7 @@
 <?php
-define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+if (!defined('ROOTPATH')) {
+    define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+}
 include ROOTPATH . '/include/header.php';
 include ROOTPATH . '/config/config.php';
 
@@ -17,9 +19,6 @@ $total_data = $result ? mysqli_num_rows($result) : 0;
                 <a href="/starbuck/pages/dashboard.php">Dashboard</a> &bull; <span>Kasir</span>
             </div>
             <h1 class="sb-page-title">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
                 Manajemen Kasir
                 <span class="sb-badge sb-badge-neutral"><?php echo $total_data; ?> Terdaftar</span>
             </h1>
@@ -43,9 +42,6 @@ $total_data = $result ? mysqli_num_rows($result) : 0;
             </div>
             <!-- Search Filter Box -->
             <div class="sb-search-box">
-                <svg class="sb-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                </svg>
                 <input type="text" id="searchKasir" placeholder="Cari nama, email, no telp...">
             </div>
         </div>
@@ -114,29 +110,25 @@ $total_data = $result ? mysqli_num_rows($result) : 0;
                             </div>
                         </td>
                         <td class="text-center">
-                            <span class="sb-badge sb-badge-green">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
-                                </svg>
+                            <span class="sb-status-indicator">
+                                <span class="sb-status-dot"></span>
                                 Aktif
                             </span>
                         </td>
                         <td class="text-center">
-                            <div class="d-inline-flex gap-1">
-                                <a href="edit.php?id_kasir=<?php echo $row['id_kasir']; ?>" class="sb-btn sb-btn-sm sb-btn-edit" title="Ubah Data">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <a href="edit.php?id_kasir=<?php echo $row['id_kasir']; ?>" class="sb-btn-icon edit" title="Ubah Data">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
                                     </svg>
-                                    Edit
                                 </a>
                                 <a href="/starbuck/process/process_cashiers.php?action=delete&id_kasir=<?php echo $row['id_kasir']; ?>"
-                                   class="sb-btn sb-btn-sm sb-btn-delete"
+                                   class="sb-btn-icon delete"
                                    onclick="return confirm('Apakah Anda yakin ingin menghapus kasir <?php echo addslashes($row['nama_kasir']); ?>?')"
                                    title="Hapus Data">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
                                     </svg>
-                                    Hapus
                                 </a>
                             </div>
                         </td>

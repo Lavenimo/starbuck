@@ -1,5 +1,7 @@
 <?php
-define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+if (!defined('ROOTPATH')) {
+    define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+}
 include ROOTPATH . '/include/header.php';
 ?>
 

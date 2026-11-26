@@ -1,9 +1,11 @@
 <?php
-define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+if (!defined('ROOTPATH')) {
+    define('ROOTPATH', $_SERVER['DOCUMENT_ROOT'] . '/starbuck');
+}
 include ROOTPATH . '/include/header.php';
 include ROOTPATH . '/config/config.php';
 
-$id = $_GET['id_kasir'] ?? '';
+$id = $_GET['id_kasir'] ?? $_GET['id'] ?? '';
 $query = "SELECT * FROM kasir WHERE id_kasir = '" . mysqli_real_escape_string($koneksi, $id) . "'";
 $result = mysqli_query($koneksi, $query);
 $row = $result ? mysqli_fetch_assoc($result) : null;
